@@ -1,0 +1,9 @@
+booking_id,name,phone,email,room_type,guests,days,room_charge,gst,service_charge,grand_total,status
+1001,Hemachandra,8309305811,hem@gmail.com,Deluxe,2,3,12000,2160,500,14660,CONFIRMED
+1002,Alice,9998887776,alice@gmail.com,Single,1,1,1500,270,500,2270,CONFIRMED
+1003,Bob,8887776665,bob@gmail.com,Single,2,2,3000,540,500,4040,CONFIRMED
+1004,Charlie,7776665554,charlie@gmail.com,Double,3,3,7500,1350,500,9350,COMPLETED
+1005,David,6665554443,david@gmail.com,Deluxe,3,4,16000,2880,500,19380,COMPLETED
+1006,Eva,5554443332,eva@gmail.com,Double,2,5,12500,2250,500,15250,CONFIRMED
+1007,Frank,4443332221,frank@gmail.com,Deluxe,2,10,40000,7200,500,47700,COMPLETED
+1008,Grace,3332221110,grace@gmail.com,Single,1,2,3000,540,500,4040,CANCELLED

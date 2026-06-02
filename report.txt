@@ -1,0 +1,14 @@
+============================================================
+            STAYEASE HOTEL STATUS REPORT
+============================================================
+
+Total Bookings        : 8
+Confirmed Bookings    : 7
+Cancelled Bookings    : 1
+
+Single Rooms Left     : 8
+Double Rooms Left     : 6
+Deluxe Rooms Left     : 4
+
+Total Revenue         : Rs. 92,500
+============================================================
