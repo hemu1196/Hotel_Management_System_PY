@@ -56,3 +56,44 @@ Install ReportLab dependencies:
 pip install reportlab
 ```
 Then select option `8` inside the application menu to generate `report.pdf`. If ReportLab is not installed, the application will fallback to generating `report.txt`.
+
+---
+
+## 🧪 Testing Suite
+
+The system includes automated unit tests checking room pricing, tax/service charge equations, overcapacity blocks, and cancellations. Tests run on a temporary test database file to isolate testing from your real bookings data.
+
+### Running the Test Suite
+To run the test suite, run:
+```bash
+python3 test_hotel_management.py
+```
+
+### 📋 Test Case Showcase
+
+Here is a sample test case from [test_hotel_management.py](file:///Users/hemachandra/.gemini/antigravity/scratch/StayEase-Hotel-Reservation-System/test_hotel_management.py) demonstrating the verification of our pricing and tax calculations:
+
+```python
+    def test_booking_calculations_and_success(self) -> None:
+        """Assert calculations for room charge, GST, service charge, and grand total."""
+        success, message, booking = self.system.book_room(
+            name="Hemachandra",
+            phone="8309305811",
+            email="hem@gmail.com",
+            room_type="Deluxe",
+            guests=2,
+            days=3
+        )
+
+        self.assertTrue(success)
+        self.assertEqual(message, "Booking Confirmed!")
+        self.assertIsNotNone(booking)
+        
+        # Verify pricing logic
+        self.assertEqual(booking.room_charge, 12000)  # 3 days * 4000
+        self.assertEqual(booking.gst, 2160)          # 18% of 12000
+        self.assertEqual(booking.service_charge, 500)  # Flat ₹500
+        self.assertEqual(booking.grand_total, 14660)   # 12000 + 2160 + 500
+        self.assertEqual(booking.status, "CONFIRMED")
+```
+

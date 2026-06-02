@@ -121,8 +121,8 @@ class FileStorage:
 class StayEaseSystem:
     """Coordinates StayEase Hotel operations, inventories, and billing rules."""
 
-    def __init__(self) -> None:
-        self.storage = FileStorage()
+    def __init__(self, bookings_filename: str = BOOKINGS_FILE) -> None:
+        self.storage = FileStorage(bookings_filename)
         self.bookings = self.storage.load_bookings()
 
         # Seed standard rooms dictionary matching specified parameters
