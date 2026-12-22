@@ -1,99 +1,62 @@
-# StayEase Hotel Reservation System
+# StayEase — Hotel Reservation System (Python CLI)
 
-A professional, menu-driven Hotel Reservation System developed in **Python 3**. The application allows managers to check room availability, record guest reservations, apply tax and service charge calculations, search customer databases, handle booking cancellations, and review hotel performance metrics from a central administrative dashboard.
+A menu-driven Python 3 command-line hotel reservation system with CSV file persistence, GST billing, double-booking checks, optional ReportLab PDF reporting, and automated `unittest` tests.
 
----
-
-## 🚀 Key Features
-
-* **Room Booking & Allocation**: Easily register new customer stays for different room types (`Single`, `Double`, `Deluxe`).
-* **Persistent Text File Storage**: All records are saved locally in a structured CSV format in `bookings.txt`, ensuring durability across restarts.
-* **Double-Booking Protection**: Room inventory left is computed dynamically from active bookings, preventing over-booking.
-* **Financial Calculations**: Automatically computes Room Charge (`days * price`), 18% GST, flat ₹500 service charge, and Grand Totals.
-* **Interactive Hotel Dashboard**: Offers high-level metrics including total reservation counts, cancellation ratios, vacancies, and total revenue metrics.
-* **Professional Invoice Layout**: Prints stylized booking receipts and invoices matching professional design formats.
-* **Defensive PDF Reporting**: Generates a clean executive status PDF (`report.pdf`) on demand using ReportLab. Safe fallback to a formatted text report (`report.txt`) if the PDF engine is not installed locally.
+**Links:** [Source Code](https://github.com/hemu1196/Hotel_Management_System_PY)
 
 ---
 
-## 💾 Relational Database Schema (bookings.txt)
+## Overview
 
-The file storage maps the following columns:
+Built as an academic Python project, StayEase lets managers inspect room availability (`Single`, `Double`, `Deluxe`), create and cancel reservations, calculate bills with 18% GST and a flat ₹500 service charge, view summary metrics, and export status reports. Records persist locally in `bookings.txt` (CSV format) — no external database server is required.
+
+## Implemented Features
+
+- **Room booking & inventory protection:** Computes remaining capacity dynamically from active (`CONFIRMED`) bookings.
+- **CSV persistence (`bookings.txt`):** Columns: `booking_id,name,phone,email,room_type,guests,days,room_charge,gst,service_charge,grand_total,status`.
+- **Booking lifecycle:** Supports `CONFIRMED`, `COMPLETED`, and `CANCELLED` statuses while preserving revenue history for completed stays.
+- **Billing & invoices:** Computes room charge (`days × rate`), 18% GST, ₹500 service charge, and grand total.
+- **Reporting:** Generates `report.pdf` via optional `reportlab`, falling back cleanly to `report.txt` when unavailable.
+
+## Technology Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Core | Python 3 (OOP, dataclasses, type hints) | Reservation logic and CLI menus |
+| Storage | CSV (`bookings.txt`) | Local flat-file persistence |
+| Reporting | ReportLab *(optional)* | PDF summary export with text fallback |
+| Testing | Python `unittest` | Automated unit test suite |
+
+## Getting Started
+
+```bash
+git clone https://github.com/hemu1196/Hotel_Management_System_PY.git
+cd Hotel_Management_System_PY
+python3 hotel_management.py
 ```
-booking_id,name,phone,email,room_type,guests,days,room_charge,gst,service_charge,grand_total,status
-```
 
-* **Status Values**:
-  * `CONFIRMED`: Active check-in occupying room inventory.
-  * `COMPLETED`: Completed stay. The guest has checked out, releasing the room, while financial stats remain preserved in total revenue calculations.
-  * `CANCELLED`: Cancelled reservation. The room is released, and stats are indexed for cancellation metrics.
-
----
-
-## 🛠️ Tech Stack
-
-* **Language**: Python 3 (Object-Oriented Programming, Dataclasses, Type Hinting)
-* **File Handling**: Standard CSV parsing
-* **Report Engine**: ReportLab (optional, fallback to structured ASCII text reports)
-
----
-
-## 🚀 Running the Project
-
-### Running the CLI Application
-1. Navigate to the directory:
-   ```bash
-   cd StayEase-Hotel-Reservation-System
-   ```
-2. Start the interactive console interface:
-   ```bash
-   python3 hotel_management.py
-   ```
-
-### Generating PDF Reports
-Install ReportLab dependencies:
+Optional PDF export support:
 ```bash
 pip install reportlab
 ```
-Then select option `8` inside the application menu to generate `report.pdf`. If ReportLab is not installed, the application will fallback to generating `report.txt`.
 
----
+## Testing
 
-## 🧪 Testing Suite
-
-The system includes automated unit tests checking room pricing, tax/service charge equations, overcapacity blocks, and cancellations. Tests run on a temporary test database file to isolate testing from your real bookings data.
-
-### Running the Test Suite
-To run the test suite, run:
 ```bash
 python3 test_hotel_management.py
 ```
+**Verified audit result (Dec 22, 2026):** `Ran 5 tests in 0.001s — OK`.  
+Tests run against an isolated temporary file covering pricing/GST calculations, overcapacity blocking, and cancellations. See [`test_hotel_management.py`](test_hotel_management.py).
 
-### 📋 Test Case Showcase
+## Known Limitations
 
-Here is a sample test case from [test_hotel_management.py](file:///Users/hemachandra/.gemini/antigravity/scratch/StayEase-Hotel-Reservation-System/test_hotel_management.py) demonstrating the verification of our pricing and tax calculations:
+- Single-user local CLI with CSV storage (not suited for concurrent multi-user writes or networked access).
+- No GitHub Actions CI workflow is configured yet.
 
-```python
-    def test_booking_calculations_and_success(self) -> None:
-        """Assert calculations for room charge, GST, service charge, and grand total."""
-        success, message, booking = self.system.book_room(
-            name="Hemachandra",
-            phone="8309305811",
-            email="hem@gmail.com",
-            room_type="Deluxe",
-            guests=2,
-            days=3
-        )
+## Author
 
-        self.assertTrue(success)
-        self.assertEqual(message, "Booking Confirmed!")
-        self.assertIsNotNone(booking)
-        
-        # Verify pricing logic
-        self.assertEqual(booking.room_charge, 12000)  # 3 days * 4000
-        self.assertEqual(booking.gst, 2160)          # 18% of 12000
-        self.assertEqual(booking.service_charge, 500)  # Flat ₹500
-        self.assertEqual(booking.grand_total, 14660)   # 12000 + 2160 + 500
-        self.assertEqual(booking.status, "CONFIRMED")
-```
+**Hemachandra Pinjala** ([@hemu1196](https://github.com/hemu1196))
 
+## License
+
+No license file is currently included in this repository. All rights remain reserved by the author unless a license is explicitly added.
